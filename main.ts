@@ -32,6 +32,9 @@ function solve(text: string): string {
   return out.join('\n') + '\n';
 }
 
-const inputPath = id ? `${inputDir}/${id}.in` : `${inputDir}/input.in`;
-const outputPath = id ? `${outputDir}/${id}.out` : `${outputDir}/output.out`;
+import { readdirSync } from 'node:fs';
+
+const caseId = id || readdirSync(inputDir)[0].replace(/\.in$/, '');
+const inputPath = `${inputDir}/${caseId}.in`;
+const outputPath = `${outputDir}/${caseId}.out`;
 writeFileSync(outputPath, solve(readFileSync(inputPath, 'utf8')));
